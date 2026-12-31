@@ -28,7 +28,7 @@ const paintWorld=()=>{
     b.textContent=on?`지금 ${n} 화면이에요`:`${n} 화면으로 읽기`;
     on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
   });
-  $('meta[name=theme-color]').content=w==='lol'?'#010a13':'#ffffff';
+  $('meta[name=theme-color]').content=w==='lol'?'#010a13':'#fffaf0';
   drawChat();
 };
 const setWorld=(w,at)=>{
@@ -50,11 +50,11 @@ $$('[data-set]').forEach(b=>b.addEventListener('click',()=>{
 
 /* ───── 첫 화면 이음새 ───── */
 const stage=$('#stage'),knob=$('#knob'),hero=$('#top');
-let x=50,shown=null,W=innerWidth,H=innerHeight,tilt=9,anim=0;
+let x=50,shown=null,W=innerWidth,H=innerHeight,tilt=9,anim=0,cx=0,cy=0;
 const measure=()=>{W=stage.clientWidth;H=stage.clientHeight;tilt=W<=860?27:9;shown=null;render();sizeFx()};
 const render=()=>{
   const p=clamp((scrollY/(H*.45)-.12)/.88,0,1),e=p*p*(3-2*p),end=world()==='lol'?100+tilt+1:-tilt-1,v=x+(end-x)*e;
-  if(v!==shown){shown=v;stage.style.setProperty('--x',v.toFixed(2)+'%')}
+  if(v!==shown){shown=v;stage.style.setProperty('--x',v.toFixed(2)+'%');if(!fxOn)paintStage(0,0)}
 };
 const label=()=>{const n=Math.round(clamp(x,0,100));knob.setAttribute('aria-valuenow',n);knob.setAttribute('aria-valuetext',n===50?'반반':n>50?`롤 ${n}퍼센트`:`메이플 ${100-n}퍼센트`)};
 const move=v=>{x=clamp(v,-tilt,100+tilt);if(Math.abs(x-50)>2)setWorld(x>50?'lol':'maple');label();render()};
@@ -83,36 +83,78 @@ knob.addEventListener('keydown',e=>{
   if(s)move(x+s);else if(e.key==='Home')move(0);else if(e.key==='End')move(100);else return;
   e.preventDefault();
 });
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  let tx=0,ty=0,cx=0,cy=0,on=false;
-  const step=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;stage.style.setProperty('--px',cx.toFixed(3));stage.style.setProperty('--py',cy.toFixed(3));if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004)requestAnimationFrame(step);else on=false};
-  stage.addEventListener('pointermove',e=>{if(still)return;tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;if(!on){on=true;requestAnimationFrame(step)}},{passive:true});
-}
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;let tx=0,ty=0;
+if(mouse)stage.addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1},{passive:true});
 
-/* ───── 입자: 왼쪽은 마법공학 불티, 오른쪽은 단풍잎 ───── */
-const cv=$('#fx'),g=cv.getContext('2d');let bits=[],fxOn=false,heroSeen=true,last=0;
-const leaf=new Path2D('M0-20l4 8 6-3-1 9 9-2-3 6 5 3-10 6 1 4-10-1 0 10h-2l0-10-10 1 1-4-10-6 5-3-3-6 9 2-1-9 6 3z');
-const leafC=['#ff7a2a','#ffc02e','#ee4b2b','#ffe08a'],moteC=['#7ff3ea','#c8aa6e','#d8ffff'];
+/* ───── 첫 화면 그리기: 배경(scene.js), 불티와 단풍잎, 빛나는 이음새 ───── */
+const scene=window.WoojuScene(stage,$('#scene'),$('#bgLol'),$('#bgMaple'));
+const back=$('#dust').getContext('2d'),front=$('#fx').getContext('2d');   // 잎과 불티는 마스코트 뒤, 이음새는 맨 앞
+let bits=[],fxOn=false,heroSeen=true,last=0,lastScene=0,lastX=null;
+const leaves=new Image();leaves.src='assets/2027/leaves.webp';   // 12장면 x 3색
+const glow=['#5ff5df','#ffcf7a','#c9fff6'].map(c=>{
+  const s=document.createElement('canvas');s.width=s.height=48;
+  const k=s.getContext('2d'),r=k.createRadialGradient(24,24,0,24,24,24);
+  r.addColorStop(0,'#fff');r.addColorStop(.16,c);r.addColorStop(.45,c+'44');r.addColorStop(1,c+'00');
+  k.fillStyle=r;k.fillRect(0,0,48,48);return s;
+});
 const sizeFx=()=>{
-  const d=Math.min(devicePixelRatio||1,1.75);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
-  const n=W<700?20:44;bits=Array.from({length:n*2},(_,i)=>({leaf:i%2,x:Math.random()*W,y:Math.random()*H,s:.4+Math.random()*.75,v:.3+Math.random()*.7,a:Math.random()*6.3,c:i%4}));
+  const d=Math.min(devicePixelRatio||1,1.75);
+  for(const c of[back,front]){c.canvas.width=W*d;c.canvas.height=H*d;c.setTransform(d,0,0,d,0,0)}
+  const n=W<700?16:34;
+  bits=Array.from({length:n*2+12},(_,i)=>({kind:i>=n*2?2:i%2,x:Math.random()*W,y:Math.random()*H,s:Math.random(),v:.3+Math.random()*.7,a:Math.random()*6.3,c:i%3}));
+  scene.resize();paintStage(0,0);
 };
+const seamAt=y=>(shown+tilt-2*tilt*y/H)/100*W;
+const drawFx=dt=>{
+  back.clearRect(0,0,W,H);front.clearRect(0,0,W,H);
+  for(const b of bits){
+    const g=b.kind===2?front:back;b.a+=.02*dt*b.v;
+    if(b.kind===1){                                   // 단풍잎
+      const z=(W<700?17:22)+b.s*24*(b.s>.9?2.1:1);
+      b.y+=b.v*(1+b.s)*.95*dt;b.x-=(.45+Math.sin(b.a*1.4)*.9)*dt;
+      if(b.y>H+60||b.x<-60){b.y=-60;b.x=Math.random()*(W+160)}
+      if(b.x<seamAt(b.y)+z*.4||!leaves.naturalWidth)continue;
+      const f=Math.floor(b.a*7)%12;
+      g.save();g.translate(b.x,b.y);g.rotate(Math.sin(b.a)*.7);g.drawImage(leaves,f*112,b.c*112,112,112,-z/2,-z/2,z,z);g.restore();
+      continue;
+    }
+    g.globalCompositeOperation='lighter';
+    if(b.kind){                                       // 이음새에서 튀는 불꽃
+      b.s-=.012*dt;
+      if(b.s<=0){b.s=1;b.y=Math.random()*H;b.x=seamAt(b.y);b.dir=Math.random()<.5?-1:1}
+      b.x+=(b.dir||1)*b.v*1.5*dt;b.y-=b.v*.6*dt;
+      const z=5+b.s*9;g.globalAlpha=b.s*.9;g.drawImage(glow[b.dir<0?0:1],b.x-z/2,b.y-z/2,z,z);
+    }else{                                            // 마법 불티
+      b.y-=b.v*(.35+b.s*.7)*dt;b.x+=Math.sin(b.a)*.35*dt;
+      if(b.y<-20){b.y=H+20;b.x=Math.random()*W}
+      if(b.x<seamAt(b.y)-6){const z=6+b.s*b.s*22;g.globalAlpha=.25+.7*Math.abs(Math.sin(b.a*1.7));g.drawImage(glow[b.c],b.x-z/2,b.y-z/2,z,z)}
+    }
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  }
+  if(shown<-tilt||shown>100+tilt)return;
+  const g=front,a=seamAt(0),z=seamAt(H),ln=(w,c,o=0)=>{g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(a+o,-4);g.lineTo(z+o,H+4);g.stroke()};
+  g.globalCompositeOperation='lighter';
+  ln(18,'#19d8c233',-7);ln(18,'#ff9a2b33',7);ln(8,'#aef7ee66',-1.5);ln(8,'#ffd99a66',1.5);
+  g.globalCompositeOperation='source-over';ln(2.6,'#ffffff');
+};
+function paintStage(t,dt){
+  if(shown===null)return;
+  if(!dt||shown!==lastX||t-lastScene>30){
+    const gap=t-lastScene;lastScene=t;lastX=shown;
+    scene.draw(t/1000,shown,tilt,cx,cy,gap<400?gap:0);
+  }
+  drawFx(dt);
+}
 const fx=t=>{
   if(!fxOn)return;requestAnimationFrame(fx);
-  const dt=Math.min(3,(t-last)/16.7);last=t;g.clearRect(0,0,W,H);
-  for(const b of bits){
-    b.a+=.02*dt*b.v;
-    if(b.leaf){b.y+=b.v*1.1*dt;b.x-=(.35+Math.sin(b.a*1.4)*.8)*dt;if(b.y>H+30||b.x<-30){b.y=-30;b.x=Math.random()*(W+120)}}
-    else{b.y-=b.v*.75*dt;b.x+=Math.sin(b.a)*.35*dt;if(b.y<-20){b.y=H+20;b.x=Math.random()*W}}
-    const edge=(shown+tilt-2*tilt*b.y/H)/100*W;
-    if(b.leaf?b.x<edge+12:b.x>edge-8)continue;
-    g.save();g.translate(b.x,b.y);
-    if(b.leaf){g.rotate(b.a*1.5);g.scale(b.s*.85,b.s*.85*(.45+.55*Math.abs(Math.cos(b.a*1.2))));g.fillStyle=leafC[b.c];g.fill(leaf)}
-    else{const r=1.4+b.s*3;g.globalAlpha=.35+.6*Math.abs(Math.sin(b.a*1.7));g.fillStyle=moteC[b.c%3];g.beginPath();g.moveTo(0,-r*1.7);g.lineTo(r,0);g.lineTo(0,r*1.7);g.lineTo(-r,0);g.fill()}
-    g.restore();
-  }
+  const dt=Math.min(3,(t-last)/16.7);last=t;
+  if(!mouse){tx=Math.sin(t/4200)*.7;ty=Math.cos(t/5300)*.5}
+  cx+=(tx-cx)*.07*dt;cy+=(ty-cy)*.07*dt;
+  stage.style.setProperty('--px',cx.toFixed(3));stage.style.setProperty('--py',cy.toFixed(3));
+  paintStage(t,dt);
 };
-const runFx=()=>{const go=heroSeen&&!still&&!document.hidden;if(go&&!fxOn){fxOn=true;last=performance.now();requestAnimationFrame(fx)}else if(!go){fxOn=false;if(still)g.clearRect(0,0,W,H)}};
+scene.onready=()=>{lastX=null;paintStage(performance.now(),0)};
+const runFx=()=>{const go=heroSeen&&!still&&!document.hidden;if(go&&!fxOn){fxOn=true;last=performance.now();requestAnimationFrame(fx)}else if(!go&&fxOn){fxOn=false;if(still)paintStage(0,0)}};
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;runFx()}).observe(hero);
 document.addEventListener('visibilitychange',runFx);
 
@@ -128,6 +170,13 @@ let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(sta
 const links=$$('.nav a[href^="#"]');
 const spy=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
 links.forEach(a=>spy.observe($(a.hash)));
+
+/* ───── 게임 카드 기울이기 ───── */
+if(mouse)$$('.slab').forEach(el=>{
+  const set=(a,b)=>{el.style.setProperty('--tx',a);el.style.setProperty('--ty',b)};
+  el.addEventListener('pointermove',e=>{if(still)return;const r=el.getBoundingClientRect();set(((e.clientX-r.left)/r.width*2-1).toFixed(3),((e.clientY-r.top)/r.height*2-1).toFixed(3))},{passive:true});
+  el.addEventListener('pointerleave',()=>set(0,0));
+});
 
 /* ───── 메뉴 ───── */
 const burger=$('#burger'),nav=$('#nav');
