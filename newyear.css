@@ -1,0 +1,96 @@
+/* 우주네 2027 | Winter starlight */
+:root{--bg:#090e29;--panel:#151e46;--mut:#c2cbea;--key:#d2b6ff;--gold:#ffe1a6}
+.top.solid,.top.menu{background:#0a102cee}
+.top .wrap{gap:18px}
+.top .btn{border-radius:30px;background:#29234fc9}
+.skySwitch{display:grid;place-items:center;width:44px;height:44px;color:white;border:1px solid #ffffff40;border-radius:50%;background:#10183aad;flex:none}
+.skySwitch svg{width:19px}
+.skySwitch:hover{color:var(--gold);border-color:currentColor}
+.readline{position:absolute;bottom:0;width:100%;height:2px;transform-origin:left;background:linear-gradient(90deg,#728fff,#ffb9f3,#ffdc95);box-shadow:0 0 12px #c69fff}
+.year,.chapter{display:flex;align-items:center;font-weight:800;line-height:1.3;letter-spacing:.17em;color:var(--gold);font-size:13px;gap:12px}
+.year{margin-bottom:19px;text-shadow:0 2px 9px #0a1036}
+.year b{font-size:23px;letter-spacing:.04em}
+.year svg{width:51px;animation:bob 4.5s ease-in-out infinite}
+.year:after,.chapter:after{content:"";width:62px;height:1px;background:linear-gradient(90deg,currentColor,transparent)}
+h1{letter-spacing:-.047em;filter:drop-shadow(0 4px 16px #070e4055)}
+h1 span+span{color:#e0cfff;background:linear-gradient(110deg,#b8e6ff,#d8c8ff 43%,#ffb5eb 80%,#ffedc9);background-clip:text;-webkit-text-fill-color:transparent}
+.copy p{color:#eff2ff;text-shadow:0 2px 6px #081331}
+.btn:not(.sub){background:linear-gradient(115deg,#bdb4ff,#e7b6ff 76%,#ffcaef);box-shadow:inset 0 1px 1px #fffe,0 6px 24px #9862ef38}
+.btn:not(.sub):hover{filter:brightness(1.08)}
+.go .btn:first-child:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 5px}
+.go .sub{background:#151d47b8}
+.key>div{box-shadow:0 0 0 2px #ffdfb2aa,0 0 0 6px #2b244d,0 0 0 7px #dcb6ff80,0 24px 56px #060c35ad,0 0 70px #ad7df94a}
+.trim,.compass,.drift,.celebrate{position:absolute;pointer-events:none}
+.trim{inset:-11px}
+.trim svg{position:absolute;width:14%;filter:drop-shadow(0 1px 3px #281047)}
+.trim svg:nth-child(2){right:0;transform:rotate(90deg)}
+.trim svg:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.trim svg:nth-child(4){bottom:0;left:0;transform:rotate(-90deg)}
+.compass{width:clamp(57px,6vw,92px);top:0;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 8px #20163a)}
+.compass svg{display:block;width:100%}
+.wheel{animation:turn 32s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.drift{inset:0;overflow:hidden;contain:strict}
+.hero>.drift,.end>.drift{z-index:-1}
+.drift i{position:absolute;width:var(--size);height:var(--size);background:white;border-radius:50%;box-shadow:0 0 8px #c2dbff;animation:drift var(--speed) linear infinite;opacity:0}
+@keyframes drift{0%{top:-3%}16%,73%{opacity:.66}52%{transform:translateX(34px) rotate(170deg)}100%{top:102%;transform:translateX(-14px) rotate(320deg)}}
+.game:not(.maple) .drift i{background:#acfffc;box-shadow:0 0 8px 2px cyan;animation-direction:reverse;border-radius:1px}
+.maple .drift i{background:none;box-shadow:none;color:#ff6c23}
+.maple .drift i:nth-child(even){color:#ffbe26}
+.drift svg{display:block;width:100%}
+.sleep *,.sleep *::before,.sleep *::after{animation-play-state:paused!important}
+.still .drift{display:none}
+.chapter{font-size:12px;color:#e9c7ff;margin:0 0 15px;letter-spacing:.2em}
+.chapter i{width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#fff4cd,#b767fa);outline:1px solid #dfaaf599;outline-offset:3px;margin:0 5px;box-shadow:0 0 17px #bb7cff}
+.sec{background:radial-gradient(ellipse at 80% 46%,#6a4aaf18,transparent 60%)}
+.box,.steps,.rules article,.tip,.flow button,.game,.accept{border:1px solid #b8b9ff29;background:linear-gradient(128deg,#202a58e6,#121a3bec);box-shadow:inset 0 1px #ffffff08,0 10px 32px #03051529}
+.game{border-color:#71e0ec66}
+.maple{border-color:#ffbe7e80}
+.game h3{color:#a1f8ff}
+.maple h3{color:#ffce9c}
+.art .who{z-index:1}
+.rules svg{padding:7px;width:40px;height:40px;border-radius:13px;background:#af82ff21;margin:-4px 0 0 -7px}
+.rules article:nth-child(4n+2) svg,.rules article:nth-child(4n+3) svg{stroke:#8ae7f6;background:#63ccf41a}
+.rules li:before{background:#b3a6f1}
+.pw:after{content:"";display:inline-block;width:9px;height:11px;border:1px solid;border-radius:2px;box-shadow:2px -2px #262f60,3px -3px currentColor;margin:0 3px 0 8px}
+.pw{min-height:44px}
+.warn{box-shadow:inset 3px 0 #ffbf83}
+.flow button[aria-pressed=true]{background:linear-gradient(110deg,#34295c,#1e2b56)}
+summary:hover,details[open] summary{color:#e1c7ff}
+.accept{position:relative;background:linear-gradient(140deg,#242851fc,#0c1234f5);border-color:#ffe4b877;padding-top:62px}
+.accept:has(#done:not([hidden])){border-color:var(--gold)}
+.celebrate{inset:0;z-index:2}
+.glint{position:absolute;top:40%;left:50%;color:#ffe296;width:15px;animation:scatter 1.6s both ease-out}
+.glint:nth-child(even){color:#cfb2ff;width:11px}
+@keyframes scatter{from{opacity:0}15%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.3)}}
+@media(min-width:901px){
+.hero .wrap{grid-template-columns:46% 49%;gap:5%}
+h1{font-size:min(4.85vw,68px)}
+.night:after{background:linear-gradient(90deg,#080d2eba,transparent 76%),linear-gradient(#0a103969,transparent 30%,transparent 66%,var(--bg) 100%)}
+#games{padding-top:72px}
+}
+@media(min-width:901px) and (max-width:1120px){.top .wrap{gap:8px}.nav a{padding-inline:7px;font-size:14px}.brand img{width:85px}.top .btn{padding:0 12px}}
+@media(max-width:900px){
+.top .wrap{gap:7px}.hero{padding:106px 0 12px}.key{width:min(450px,95%)}.hero .wrap{gap:34px}
+.copy{text-align:center}.year,.go{justify-content:center}.year{margin-bottom:10px;font-size:11px;gap:9px}.year:after{display:none}.year b{font-size:19px}.year svg{width:40px}
+.copy p{margin-top:14px}.go{margin-top:22px}
+h1{font-size:clamp(30px,9.6vw,47px)}.go .btn{font-size:16px}
+}
+@media(max-width:560px){.go{gap:8px}.go .btn{padding:0 7px;font-size:clamp(13px,4.2vw,16px)}.copy p{font-size:clamp(14px,4.05vw,16px)}.copy br{display:block}.trim{inset:-8px}.top .btn{padding:0 10px;font-size:14px}.brand img{width:78px}.chapter{margin-bottom:13px}.accept{padding-top:48px}.sec{padding-top:68px}}
+@media(max-width:370px){.wrap{width:calc(100% - 32px)}.top .wrap{gap:3px}.top .btn{padding:0 8px;gap:5px}.go .btn:first-child:after{display:none}}
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){h1{font-size:4.7vw}.hero{padding-top:90px}.go .btn{padding:0 6px;font-size:13px}.copy p{font-size:14px}.go .btn:first-child:after{display:none}}
+
+/* 고정 메뉴 아래 여백과 기기별 파티클 이동 거리 */
+@media(min-width:901px){#games{padding-top:104px}}
+@media(max-width:900px){.sec{padding-top:88px}}
+@supports (height:1cqh){
+  .drift{container-type:size}
+  .drift i{top:-4%;animation-name:floatDown}
+  @keyframes floatDown{
+    0%{transform:translate(0,0)}
+    16%,73%{opacity:.65}
+    52%{transform:translate(30px,56cqh) rotate(170deg)}
+    100%{transform:translate(-12px,110cqh) rotate(320deg)}
+  }
+}

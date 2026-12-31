@@ -1,0 +1,146 @@
+/* 별빛 겨울 축제 */
+:root{--bg:#081844;--mut:#eaf0ff}
+.valley{background:radial-gradient(ellipse at 50% 60%,#25458c,#061640 80%);z-index:-1}
+.valley i{opacity:.54}
+.sec,.end{background:none;margin:0;padding:clamp(118px,11vw,195px) 0 36px}
+.sec>.wrap,.end>.wrap{position:relative}
+.land{position:absolute;inset:0 0 auto;height:clamp(480px,49vw,900px);pointer-events:none;z-index:-2;overflow:hidden;mask-image:linear-gradient(transparent,#000 17%,#000 74%,transparent)}
+.land>div{position:absolute;inset:-1px 0;background:var(--art) center/100% 100% no-repeat;transform:translate3d(0,var(--offset,0px),0)}
+.land:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a184422,#06194885 40%,#0b19487a 60%,#09163622),linear-gradient(transparent 48%,#07194480)}
+#games{--art:url(assets/2027/gate.webp)}
+#join{--art:url(assets/2027/lodge.webp)}
+#rules{--art:url(assets/2027/board.webp)}
+#party{--art:url(assets/2027/tent.webp)}
+#care{--art:url(assets/2027/train.webp)}
+#faq{--art:url(assets/2027/lake.webp)}
+#accept{--art:url(assets/2027/lake.webp);padding-top:clamp(180px,16vw,300px)}
+#accept .land{height:100%;mask-image:linear-gradient(transparent,#000 20%,#000 74%,transparent)}
+#accept .land>div{background-size:cover}
+#accept .shore{display:none}
+#join:before,#party:before{display:none}
+#games .head,#rules .head,#care .head,#party .head{margin-inline:auto;max-width:860px;text-align:center;min-height:0;align-content:center;margin-bottom:clamp(70px,8vw,150px)}
+.head .chapter{justify-content:center}
+.head .chapter:after{display:none}
+.head h2,.head p,.side h2,.chapter,.lead{color:white;text-shadow:0 2px 4px #071035,0 0 16px #051544}
+.head p{font-weight:600}
+:is(#rules,#party,#care) .head{position:relative;padding-right:185px;min-height:170px}
+:is(#rules,#party,#care) .head :is(h2,p){padding:0;position:static;filter:none}
+:is(#rules,#party) .guide,.case{width:174px;height:174px;top:50%;right:0;margin-top:-87px;bottom:auto}
+#join .join{padding-top:58px}
+#join .side h2{filter:none}
+#join .side .box{margin-top:42px}
+.pal{display:block;pointer-events:none;filter:drop-shadow(0 2px 0 white) drop-shadow(0 6px 7px #08153855)}
+.pal i{display:block;width:100%;height:100%;background:url(assets/2027/pals.webp) 0 0 / 200% 200% no-repeat}
+.case{position:absolute;animation:welcome 6s ease-in-out infinite}
+.wonder{width:175px;height:175px;margin-top:25px;animation:study 5s ease-in-out infinite}
+.wonder i{background-position:100% 0}
+.love{width:145px;height:145px;margin:0 auto;animation:beat 3.6s infinite}
+.love i{background-position:0 100%}
+.bye{position:absolute;right:0;bottom:100%;width:145px;height:145px;animation:wave 4.7s ease-in-out infinite;transform-origin:bottom}
+.bye i{background-position:100% 100%}
+@keyframes wave{10%,30%{transform:rotate(6deg)}20%,40%{transform:rotate(-5deg)}55%{transform:none}}
+.foot{position:relative;margin-top:160px;border-top:1px solid #b7d7ff66;padding:24px 0 56px}
+.guide i{position:relative}
+.guide i:after{content:"";position:absolute;inset:0;opacity:0;background:url(assets/2027/blink.webp) 0 50%/300% auto;animation:blink 4.85s steps(1) infinite}
+#rules .guide i:after{background-position:50%;animation-delay:1s}
+#party .guide i:after{background-position:100% 50%;animation-delay:2s}
+@keyframes blink{0%,94%,97%{opacity:0}94.1%{opacity:1}}
+.awayView *,.awayView *:after{animation-play-state:paused!important}
+.still .land>div{transform:none}
+.location{display:none}
+.summit{position:fixed;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:12;border-radius:50%;background:#162e74f2;color:#fff;border:1px solid #b2d5ff;width:46px;height:46px;box-shadow:0 3px 12px #0a144c66;align-items:center;justify-content:center}
+.summit:not([hidden]){display:flex}
+.summit:hover{background:#4059c4}
+.track{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:16px 22px 34px;background:linear-gradient(125deg,#1c3470fa,#334f9bfa);border-radius:20px 20px 0 0;border:1px solid #a9bff9;margin:18px 0 -22px}
+.track span{font-size:14px;color:#e9efff}
+.track progress{grid-column:1/-1;appearance:none;background:#10275c;border:0;width:100%;height:8px;border-radius:12px;overflow:hidden;accent-color:#8be9ff}
+.track progress::-webkit-progress-bar{background:#10275c}
+.track progress::-webkit-progress-value{background:linear-gradient(90deg,#a9a7ff,#6cf7ff);transition:width .4s}
+.steps li:before{display:none}
+.steps li{padding-left:58px}
+.stamp{position:absolute;left:0;top:19px;background:#fff;color:#365abe;font-weight:800;border:2px solid #a7c1fc;box-shadow:0 3px 0 #a8bff2;border-radius:16px;width:44px;height:44px}
+.marked .stamp{background:#2153ca;color:white}
+.marked .stamp span{display:none}
+.marked .stamp:after{content:"✓"}
+.marked h3{color:#10665e}
+.makeLink{background:none;color:#2b47a5;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:700;min-height:44px;padding:0}
+#join .warn{background:linear-gradient(#743e29bd,#3b1f1dc9),repeating-linear-gradient(2deg,#965432 0 6px,#bd814d 7px 10px);border:3px solid #e7aa69;box-shadow:0 5px #512d26,0 9px 18px #09184488,inset 0 0 0 2px #784229;color:#fff6ec;margin-bottom:20px}
+#join .warn b{color:#ffe49c}
+.avatar{display:inline-block;position:absolute;right:24px;top:-26px;width:84px;height:84px;border-radius:50%;border:4px solid white;background:url(assets/2027/mascot-lol.webp) center/cover #6275c7;box-shadow:0 4px 0 #a1baff;z-index:3}
+.nick{background:linear-gradient(120deg,#172c70,#4965be);border:2px solid #a7bfff;color:white;text-align:center}
+.rules article{border-left:7px solid #9fbcf6;box-shadow:inset 5px 0 #d2e1ff,0 4px 0 #adc5fa,0 8px 0 #5376b6,0 17px 25px #09164350}
+.rules article:nth-child(even){border-left:3px solid #f4faff;border-right:7px solid #9fbcf6;box-shadow:inset -5px 0 #d2e1ff,0 4px 0 #adc5fa,0 8px 0 #5376b6,0 17px 25px #09164350}
+.rounds{display:none}
+.talk{scroll-margin-top:96px}
+.note{background:#061844c7;border-radius:16px;padding:16px 22px}
+#acceptBox.won{text-align:center;padding-top:48px;box-shadow:0 0 60px #ffc87382,0 0 0 3px #ffdfac}
+#done:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+#done p{margin:0;font-size:16px}
+.greeting{width:100%;color:#3e51af;margin-top:6px}
+#done .btn{margin-top:6px;flex:1;padding:0 12px;font-size:16px}
+#done .cocoa{background:#ffdf72;color:#462708;box-shadow:0 3px #c88637}
+.salute,.icePop{pointer-events:none;position:absolute;top:50%;left:50%;z-index:5}
+.salute i,.icePop i{position:absolute;color:#ffe79c;font-style:normal;text-shadow:0 0 7px #ffaf43;animation:gather 2.05s ease-out var(--wait) both}
+.salute i:nth-child(odd){color:white;font-size:24px}
+@keyframes gather{0%{opacity:0;transform:translate(var(--u),var(--v))}12%{opacity:1}35%{transform:translate(0,0) scale(1.6)}100%{transform:translate(var(--u),var(--v)) scale(.4);opacity:0}}
+.end:has(.won):before{content:"";position:absolute;pointer-events:none;inset:0;background:#03072d;opacity:0;animation:dusk 1.65s ease-out;z-index:0}
+@keyframes dusk{0%,38%{opacity:.64}100%{opacity:0}}
+.icePop{position:fixed;z-index:44}
+.icePop i{animation:popIce .66s ease-out both;color:white;text-shadow:0 1px 4px #649fee;font-size:14px}
+@keyframes popIce{from{transform:rotate(var(--a)) translateY(-8px)}to{opacity:0;transform:rotate(var(--a)) translateY(-58px)}}
+.still :is(.icePop,.salute,.celebrate){display:none}
+@media(max-width:900px){
+ .location:not([hidden]){display:block;position:absolute;left:14px;top:100%;background:#132657ed;padding:3px 12px;border-radius:0 0 11px 11px;color:#d3edff;font-size:12px;font-weight:700}
+ .top.menu .location{display:none}
+ .rounds{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px 0}
+ .round{font-size:14px;min-height:44px;background:#f3f7ff;color:#23438e;border:none;border-radius:10px;font-weight:700}
+ .round[aria-pressed=true]{color:#fff;background:#3358c4}
+ .stage{grid-column:1/-1;font-size:14px;line-height:1.5;padding:5px;color:#1a357a;min-height:76px}
+ .party .chat{padding-block:12px;gap:10px}
+ #join .join{padding-top:0}
+ #join .side .box{margin-top:22px}
+ .faq h2{position:relative;min-height:144px;padding-right:142px}
+ .wonder{position:absolute;right:0;top:0;margin:0;width:132px;height:132px}
+ .summit{width:42px;height:42px;right:8px;bottom:12px}
+ .land{height:49vw}
+}
+@media(max-width:760px){
+ .sec,#games,#accept{padding-top:clamp(142px,40vw,250px);padding-bottom:22px}
+ .land{height:55vw;top:0;mask-image:linear-gradient(transparent,#000 21%,#000 62%,transparent)}
+ .land:after{background:linear-gradient(transparent 44%,#051944aa)}
+ #accept .land{height:80vw}
+ #accept .land>div{background-size:cover}
+ .land>div{transform:translateY(calc(var(--offset) * .23))}
+ #games .head,#rules .head,#party .head,#care .head{padding:0;margin-bottom:40px;text-align:left;min-height:0}
+ .head .chapter{justify-content:flex-start}
+ :is(#rules,#party,#care) .head h2{position:relative;padding-right:clamp(106px,32vw,155px);min-height:clamp(98px,30vw,145px)}
+ :is(#rules,#party) .guide,.case{width:clamp(98px,30vw,145px);height:clamp(98px,30vw,145px);margin-top:clamp(-72px,-15vw,-49px)}
+ .care .frosty{display:none}
+ .foot{padding-right:28px;margin-top:140px}
+ .bye{width:115px;height:115px}
+ .wonder{width:110px;height:110px}
+ .faq h2{padding-right:115px;min-height:108px}
+ .steps{padding-inline:16px}.steps li{padding-left:52px}
+ .track{padding-inline:15px}
+ #done .btn{font-size:14px;padding:0 8px}
+ .avatar{width:66px;height:66px;right:16px;top:-14px}
+}
+
+.valley{z-index:-3}
+
+body>.weather{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.end{overflow:clip}
+#acceptBox.won{isolation:auto}
+.foot .bye{animation:wave 4s ease-in-out infinite}
+#done .love{flex:0 0 145px}
+#done .greeting{margin-top:0}
+#done p{width:100%}
+#acceptBox.won{padding-top:44px}
+.won .love{animation:arrival .8s var(--ease) both,beat 3.6s .9s infinite}
+@keyframes arrival{from{opacity:0;transform:translateY(18px) scale(.7)}}
+@media(max-width:760px){
+ #done .love{width:115px;flex-basis:115px;height:115px}
+ #done .greeting{font-size:18px}
+ #done p{font-size:15px}
+ .summit{right:4px;width:36px;height:40px;opacity:.88}
+}

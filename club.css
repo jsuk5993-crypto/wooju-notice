@@ -1,0 +1,103 @@
+/* 겨울 축제 · 방문 인사 */
+body:has(dialog[open]){overflow:hidden}
+dialog{font:inherit;word-break:keep-all}
+.opening{margin:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:0;background:radial-gradient(ellipse,#172968a6,#020a24ed),url(assets/2027/night-m.webp) center/cover;color:#fff;overflow:hidden;animation:curtain 2.15s both}
+.opening::backdrop{background:transparent}
+.opening[open]{display:grid;place-items:center}
+.opening div{position:relative;text-align:center}
+.opening img{width:min(68vw,355px);margin:auto;filter:drop-shadow(0 0 24px #b283f9);animation:arrival .69s .35s both}
+.opening b{display:block;font-size:clamp(13px,3vw,21px);letter-spacing:.21em;color:#ffe4ae;margin-top:22px;animation:arrival .55s .62s both}
+.opening button{position:absolute;right:5%;top:5%;font-size:15px;background:#112056bc;color:white;border:1px solid #fff6;border-radius:24px;padding:9px 18px}
+.opening span{position:absolute;left:50%;top:50%;animation:scatterIntro 1.7s var(--delay) both;color:#fff1bc;text-shadow:0 0 10px gold}
+.opening i{position:absolute;width:225px;height:3px;background:linear-gradient(90deg,#fff,transparent);animation:meteor .63s both;filter:drop-shadow(0 0 6px #ccefff)}
+@keyframes meteor{from{transform:translate(50vw,-38vh) rotate(-34deg)}to{transform:translate(-80px,80px) rotate(-34deg);opacity:0}}
+@keyframes scatterIntro{0%{opacity:0;transform:translate(var(--dx),var(--dy))}24%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(200deg)}}
+@keyframes curtain{0%,76%{opacity:1}100%{opacity:0}}
+/* 게임 카드 */
+.playArt,.magic{position:absolute;inset:0;background:none;border:none}
+.playArt{z-index:3;width:100%;height:100%}
+.playArt:focus-visible{outline-offset:-6px}
+.playArt span{position:absolute;right:14px;top:14px;color:#fff5bf;background:#101c4f9c;width:36px;line-height:34px;border-radius:50%;border:1px solid #ffefb2}
+.magic{pointer-events:none}
+.game:not(.maple) .magic i{position:absolute;left:22.5%;top:34%;width:27%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#afffffa8,transparent 69%);animation:glow 2.6s ease-in-out infinite}
+.magic b{position:absolute;color:#baffff;left:22%;top:30%;animation:orbit 4.8s linear infinite;text-shadow:0 0 5px cyan}
+.magic b:nth-child(3){animation-delay:-1.6s}.magic b:nth-child(4){animation-delay:-3.2s}
+@keyframes orbit{to{transform:rotate(360deg) translateX(45px) rotate(-360deg)}from{transform:rotate(0deg) translateX(45px) rotate(0deg)}}
+@keyframes glow{50%{opacity:.35;scale:.8}}
+.game:not(.maple) .magic:before,.game:not(.maple) .magic:after{content:"";position:absolute;left:70%;top:69%;width:49%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px double #8ff;outline:3px dotted #6ff;outline-offset:-10px;box-shadow:0 0 18px #2ff,inset 0 0 19px #2ff;opacity:0;transition:opacity .5s;animation:turn 12s linear infinite}
+.game:not(.maple) .magic:after{width:42%;border-radius:12%;animation-direction:reverse}
+.game:not(.maple) .art:is(.awake,:focus-within) .magic:before,.game:not(.maple) .art:is(.awake,:focus-within) .magic:after{opacity:1}
+.maple .magic i{position:absolute;left:11%;top:72%;width:9%;aspect-ratio:1;background:radial-gradient(#ffe584,#ff952280,transparent 70%);animation:glow 3s infinite}
+.maple .magic i+i{left:5%;top:70%;width:5%}
+.maple .awake .who{animation:hop .78s var(--ease)}
+.maple .awake .drift{animation:gust 1.65s}
+@keyframes gust{40%{translate:12% 6%;scale:1.18;rotate:6deg}}
+@keyframes hop{35%{translate:0 -14%;rotate:-4deg}70%{translate:0 0}85%{translate:0 -3%}}
+/* 마을 길잡이 */
+.companion{position:fixed;bottom:78px;right:10px;width:clamp(74px,7vw,112px);z-index:11;filter:drop-shadow(0 4px 6px #07113370)}
+.companion button,.restore{border:none}
+.petFace{width:100%;aspect-ratio:1;display:block;padding:0;background:transparent url(assets/2027/friends.webp) 0 50%/300% no-repeat;animation:welcome 6s infinite}
+.petFace[data-pose=voice]{background-position:100% 50%;animation:beat 3s infinite}
+.petFace:is([data-pose=book],[data-pose=thumb]),.lostCat i{background-image:url(assets/2027/helper.webp)}
+.petFace[data-pose=book]{background-position:50%;animation:study 6s infinite}
+.petFace:is([data-pose=case],[data-pose=question],[data-pose=heart]){background-image:url(assets/2027/pals.webp);background-size:200%;background-position:0 0}
+.petFace[data-pose=question]{background-position:100% 0}
+.petFace[data-pose=heart]{background-position:0 100%}
+.cheer .petFace{animation:hop .72s ease-out;animation-iteration-count:2}
+.petHide{position:absolute;right:0;top:-12px;color:white;background:#15295dee;border-radius:50%;width:28px;height:28px;line-height:24px;padding:0;z-index:1}
+.speech{position:absolute;right:10px;bottom:calc(100% + 16px);border-radius:20px 20px 3px 20px;padding:16px;width:min(244px,82vw);background:#f4faff;color:#182d68;font-size:15px;font-weight:600;line-height:1.5}
+.speech button{background:#385bcc;color:white;font-weight:700;padding:9px 12px;width:100%;margin-top:12px;border-radius:12px}
+.restore{background:transparent}
+.foot-l{flex-wrap:wrap}
+.foot-l .restore[hidden]{display:none}
+.lostCat{position:absolute;top:-45px;left:4%;width:62px;height:56px;border:none;background:none;padding:0;overflow:visible}
+.lostCat i{display:block;width:100%;aspect-ratio:1;background-size:300%;background-position:100% 50%;clip-path:inset(0 0 30% 0);transition:clip-path .4s}
+.lostCat.found i{clip-path:inset(0);animation:hop .78s ease-out}
+.lostCat span{position:absolute;left:100%;top:20%;background:#fff;color:#244390;border-radius:18px;padding:4px 12px;white-space:nowrap;font-size:14px;font-weight:bold}
+body:has(.menu,.studio[open],input:focus,select:focus) .companion{visibility:hidden}
+@media(max-width:1300px){
+ .companion{width:62px;bottom:66px;right:3px}
+ .companion:not(:hover):not(:focus-within){opacity:.9}
+ .petHide{top:-16px}
+}
+@media(max-width:760px){
+ .companion{width:52px;bottom:60px}
+ .petHide{width:24px;height:24px;top:-17px}
+ .foot-l{gap:10px 18px}
+ .lostCat{width:52px;top:-55px}
+}
+.still .companion *{animation:none}
+.ticket,.again{border:1px solid #94afea;color:#2849a0;background:linear-gradient(110deg,#d8e7ff,#fff,#e3ddff);font-weight:800;font-size:16px;border-radius:14px;min-height:50px;margin-top:18px;width:100%}
+.ticket span{margin-left:8px}
+.ticket b{margin-right:5px;color:#7057ba}
+.again{margin-top:2px}
+.studio{color:#162b60;border-radius:26px;width:min(790px,94vw);max-height:92dvh;border:3px solid white;background:linear-gradient(135deg,#fff,#ddeaff);padding:24px;box-shadow:0 12px 54px #050b38a1}
+.studio::backdrop{background:#030927c9;backdrop-filter:blur(6px)}
+.studioHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.studioHead h2{font-size:25px;filter:none}
+.dismiss{width:42px;height:42px;border:none;border-radius:50%;background:#e0e9ff;font-size:25px;line-height:1}
+.studioBody{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}
+.proof{width:100%;aspect-ratio:1;border-radius:20px;background:#162e65;box-shadow:0 6px 19px #222c6744}
+.options{display:grid;gap:14px;font-weight:700;font-size:16px}
+.alias,.choices button{background:white;border:1px solid #a6bcea;border-radius:12px;min-height:46px}
+.alias{display:block;width:100%;padding:8px 12px;margin-top:5px}
+.options fieldset{border:none;min-width:0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px}
+.choices button[aria-pressed=true]{background:#243f97;color:white}
+.options p,.options small{font-size:14px;font-weight:500;line-height:1.5;color:#415782}
+.saveCard{display:block;text-align:center;border-radius:13px;padding:12px;background:linear-gradient(120deg,#3156c9,#6747bd);color:#fff;text-decoration:none}
+.saveCard[aria-disabled=true]{opacity:.55;pointer-events:none}
+@media(max-width:680px){
+ .studio{padding:14px;max-width:420px}
+ .studioHead h2{font-size:21px}
+ .studioHead{margin-bottom:8px}
+ .studioBody{grid-template-columns:100%;gap:10px}
+ .proof{width:min(100%,36svh);margin:auto}
+ .options{gap:9px;font-size:15px}
+ .options p,.options small{font-size:13px}
+}
+body:has(.opening[open]) .hero *{animation-play-state:paused!important}
+body:has(.studio[open]) main *{animation-play-state:paused!important}
+
+.companion.avoid:not(:focus-within){visibility:hidden}
+
